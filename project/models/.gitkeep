@@ -1,0 +1,3 @@
+// Mongoose schemas will live here (e.g. Product.ts, Order.ts).
+// Intentionally empty for the foundation phase — no DB connection yet.
+export {};

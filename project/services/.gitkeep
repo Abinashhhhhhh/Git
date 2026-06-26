@@ -1,0 +1,3 @@
+// Domain services (e.g. productService.ts, cartService.ts) will live here.
+// Intentionally empty for the foundation phase.
+export {};

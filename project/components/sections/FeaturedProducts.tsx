@@ -1,0 +1,36 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { Container } from '@/components/common/Container';
+import { SectionTitle } from '@/components/common/SectionTitle';
+import { ProductCard } from '@/components/common/ProductCard';
+import { Button } from '@/components/ui/button';
+import { featuredProducts } from '@/constants';
+
+export function FeaturedProducts() {
+  return (
+    <section className="section-padding bg-secondary/30">
+      <Container>
+        <div className="flex flex-col items-center justify-between gap-4 md:flex-row md:items-end">
+          <SectionTitle
+            eyebrow="Handpicked for you"
+            title="Featured products"
+            subtitle="A selection of our favorite pieces, chosen for their craftsmanship and character."
+            align="left"
+          />
+          <Button asChild variant="outline" className="shrink-0">
+            <Link href="/shop">
+              View all
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

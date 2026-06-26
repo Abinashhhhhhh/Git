@@ -1,0 +1,12 @@
+/* Supplementary global styles for the storefront.
+   Import this from app/layout.tsx when custom utilities or
+   third-party style overrides are needed beyond globals.css. */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}

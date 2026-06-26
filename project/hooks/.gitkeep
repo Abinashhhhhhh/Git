@@ -1,0 +1,3 @@
+// Custom React hooks (e.g. useCart.ts, useMediaQuery.ts) will live here.
+// Intentionally empty for the foundation phase.
+export {};
