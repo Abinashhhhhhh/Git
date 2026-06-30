@@ -8,7 +8,7 @@ import { siteConfig } from '@/constants';
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-secondary/40">
-      <Container className="grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:py-32">
+      <Container className="grid items-center gap-12 pb-16 pt-6 md:pb-24 md:pt-10 lg:grid-cols-2 lg:pb-32 lg:pt-12">
         <div className="flex flex-col gap-6 animate-fade-in-up">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
             Handmade in small batches
@@ -21,21 +21,21 @@ export function Hero() {
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="/shop">
+              <Link href="/#catalog">
                 Shop the collection
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/about">Our story</Link>
+              <Link href="/#testimonials">Our story</Link>
             </Button>
           </div>
         </div>
 
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-soft-lg animate-fade-in">
           <Image
-            src="https://images.pexels.com/photos/6957088/pexels-photo-6957088.jpeg?auto=compress&cs=tinysrgb&w=900"
-            alt="Handmade crocheted blanket in warm tones"
+            src="/images/crochet_hero.png"
+            alt="Handmade crocheted items in warm tones"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"

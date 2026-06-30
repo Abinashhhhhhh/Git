@@ -20,9 +20,9 @@ export const SPACING = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Shop', href: '/shop' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Shop', href: '/#catalog' },
+  { label: 'About', href: '/#testimonials' },
+  { label: 'Contact', href: '/#newsletter' },
 ] as const;
 
 export type NavLink = (typeof NAV_LINKS)[number];

@@ -1,18 +1,20 @@
 import type { Currency } from '@/types';
 
 const CURRENCY_LOCALE: Record<Currency, string> = {
+  INR: 'en-IN',
   USD: 'en-US',
   EUR: 'en-IE',
   GBP: 'en-GB',
 };
 
 const CURRENCY_CODE: Record<Currency, string> = {
+  INR: 'INR',
   USD: 'USD',
   EUR: 'EUR',
   GBP: 'GBP',
 };
 
-export function formatPrice(amount: number, currency: Currency = 'USD'): string {
+export function formatPrice(amount: number, currency: Currency = 'INR'): string {
   return new Intl.NumberFormat(CURRENCY_LOCALE[currency], {
     style: 'currency',
     currency: CURRENCY_CODE[currency],

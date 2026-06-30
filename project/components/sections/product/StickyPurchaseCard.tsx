@@ -41,7 +41,7 @@ export function StickyPurchaseCard({
           <span className="text-3xl font-bold text-foreground">
             {formatPrice(product.price, product.currency)}
           </span>
-          <span className="text-xs text-muted-foreground">USD</span>
+          <span className="text-xs text-muted-foreground">INR</span>
         </div>
       </div>
 

@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import { ArrowLeft, Home } from 'lucide-react';
 import { Container } from '@/components/common/Container';
 import { Button } from '@/components/ui/button';
-import { products } from '@/constants';
 import { ProductPageClient } from '@/components/sections/product/ProductPageClient';
+import { getProducts, getProductBySlug } from '@/services';
 
 interface PageProps {
   params: {
@@ -15,14 +15,20 @@ interface PageProps {
 
 // Generate static params for Next.js to pre-compile product paths during build
 export async function generateStaticParams() {
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
+  try {
+    const products = await getProducts();
+    return products.map((product) => ({
+      slug: product.slug,
+    }));
+  } catch (error) {
+    console.error('Static params generation error:', error);
+    return [];
+  }
 }
 
 // Dynamic page metadata generation
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const product = products.find((p) => p.slug === params.slug);
+  const product = await getProductBySlug(params.slug);
 
   if (!product) {
     return {
@@ -46,8 +52,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function ProductPage({ params }: PageProps) {
-  const product = products.find((p) => p.slug === params.slug);
+export default async function ProductPage({ params }: PageProps) {
+  const product = await getProductBySlug(params.slug);
 
   // 18. Empty State (If product not found, render beautiful 404 message)
   if (!product) {

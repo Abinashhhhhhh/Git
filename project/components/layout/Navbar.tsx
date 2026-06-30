@@ -48,9 +48,7 @@ export function Navbar() {
               </span>
             )}
           </Button>
-          <Button asChild variant="ghost" className="hidden md:inline-flex">
-            <Link href="/#catalog">Shop</Link>
-          </Button>
+
           <UserMenu />
           <Button
             variant="ghost"

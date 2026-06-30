@@ -190,7 +190,7 @@ export function ProductPageClient({ product }: ProductPageClientProps) {
                     <span className="text-3xl font-extrabold text-foreground">
                       {formatPrice(product.price, product.currency)}
                     </span>
-                    <span className="text-xs text-muted-foreground font-semibold">USD</span>
+                    <span className="text-xs text-muted-foreground font-semibold">INR</span>
                   </div>
 
                   <p className="text-sm leading-relaxed text-muted-foreground">

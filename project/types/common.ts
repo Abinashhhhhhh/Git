@@ -1,6 +1,6 @@
 export type ID = string;
 
-export type Currency = 'USD' | 'EUR' | 'GBP';
+export type Currency = 'INR' | 'USD' | 'EUR' | 'GBP';
 
 export interface Money {
   amount: number;

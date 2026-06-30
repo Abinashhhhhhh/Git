@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/db/mongodb';
+import { connectToDatabase } from '@/lib/mongodb';
 import { createSessionToken, getSessionMaxAge, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 import { isValidEmail, normalizeEmail } from '@/lib/auth/validation';
 import { User } from '@/models/User';

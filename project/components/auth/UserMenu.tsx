@@ -2,20 +2,21 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { LogOut, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { SessionUser } from '@/lib/auth/session';
 
 export function UserMenu() {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUser] = React.useState<SessionUser | null>(null);
   const [loaded, setLoaded] = React.useState(false);
 
   React.useEffect(() => {
     let active = true;
 
-    fetch('/api/auth/me')
+    fetch('/api/auth/me', { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : { user: null }))
       .then((data) => {
         if (active) setUser(data.user);
@@ -27,7 +28,7 @@ export function UserMenu() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [pathname]);
 
   async function handleLogout() {
     await fetch('/api/auth/logout', { method: 'POST' });

@@ -31,8 +31,7 @@ export function Newsletter() {
               Join the inner circle
             </h2>
             <p className="text-sm leading-relaxed text-accent-foreground/80 md:text-base">
-              Get early access to new collections, restock alerts, and 10% off
-              your first order.
+              Get early access to new collections and restock alerts.
             </p>
 
             <form
@@ -60,7 +59,7 @@ export function Newsletter() {
 
             {status === 'success' && (
               <p className="text-sm text-accent-foreground/90 animate-fade-in">
-                Thanks for subscribing! Check your inbox for a welcome gift.
+                Thanks for subscribing! Check your inbox for updates.
               </p>
             )}
             {status === 'error' && (

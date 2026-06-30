@@ -6,4 +6,4 @@ export {
   getProductBySlug,
   getProductsByCategory,
 } from './productService';
-export { createOrder, getOrdersByUser } from './orderService';
+export { createOrder, getOrdersByUser, getAllOrders, updateOrderStatus } from './orderService';

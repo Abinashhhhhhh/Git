@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { connectToDatabase } from '@/lib/db/mongodb';
+import { connectToDatabase } from '@/lib/mongodb';
 import { validateRegisterInput, normalizeEmail } from '@/lib/auth/validation';
 import { User } from '@/models/User';
 

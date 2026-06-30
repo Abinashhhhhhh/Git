@@ -7,13 +7,15 @@ import { SectionTitle } from '@/components/common/SectionTitle';
 import { ProductCard } from '@/components/common/ProductCard';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { products, categories } from '@/constants';
+import type { Product, Category } from '@/constants';
 
 interface CatalogProps {
   initialCategory?: string;
+  products: Product[];
+  categories: Category[];
 }
 
-export function Catalog({ initialCategory = '' }: CatalogProps) {
+export function Catalog({ initialCategory = '', products, categories }: CatalogProps) {
   const [activeCategory, setActiveCategory] = React.useState(initialCategory);
   const [searchQuery, setSearchQuery] = React.useState('');
 

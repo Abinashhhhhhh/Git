@@ -38,6 +38,8 @@ export function CartDrawer() {
   const [formErrors, setFormErrors] = React.useState<Record<string, string>>({});
   const [orderNumber, setOrderNumber] = React.useState('');
 
+  const [dbProducts, setDbProducts] = React.useState<any[]>([]);
+
   // Close everything on exit or drawer toggle
   React.useEffect(() => {
     if (!isCartOpen) {
@@ -50,11 +52,26 @@ export function CartDrawer() {
     }
   }, [isCartOpen]);
 
+  // Fetch live products when cart drawer is opened to resolve database product IDs
+  React.useEffect(() => {
+    if (isCartOpen) {
+      fetch('/api/products')
+        .then((res) => res.json())
+        .then((data) => {
+          if (Array.isArray(data)) {
+            setDbProducts(data);
+          }
+        })
+        .catch((err) => console.error('Error fetching products in CartDrawer:', err));
+    }
+  }, [isCartOpen]);
+
   // Map cart items to full products
   const cartDetailedItems = React.useMemo(() => {
+    const list = dbProducts.length > 0 ? dbProducts : products;
     return cart
       .map((item) => {
-        const product = products.find((p) => p.id === item.productId);
+        const product = list.find((p) => p.id === item.productId);
         if (!product) return null;
         return {
           ...item,
@@ -62,7 +79,7 @@ export function CartDrawer() {
         };
       })
       .filter((item): item is NonNullable<typeof item> => item !== null);
-  }, [cart]);
+  }, [cart, dbProducts]);
 
   // Subtotal Calculation
   const subtotal = React.useMemo(() => {
@@ -96,17 +113,42 @@ export function CartDrawer() {
     return Object.keys(errors).length === 0;
   };
 
-  const handleCheckoutSubmit = (e: React.FormEvent) => {
+  const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
 
-    // Simulate placing order
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          total,
+          shippingName: formData.name,
+          shippingPhone: formData.phone,
+          shippingEmail: formData.email,
+          shippingAddress: formData.address,
+          notes: formData.notes,
+          items: cartDetailedItems.map((item) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+            unitPrice: item.product.price,
+          })),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Something went wrong');
+      }
+
       setIsSubmitting(false);
       setOrderSuccess(true);
-      setOrderNumber(`CN-${Math.floor(100000 + Math.random() * 900000)}`);
+      setOrderNumber(data.orderNumber || `CN-${Math.floor(100000 + Math.random() * 900000)}`);
       // Clear form state
       setFormData({
         name: '',
@@ -117,7 +159,10 @@ export function CartDrawer() {
       });
       // Clear cart
       clearCart();
-    }, 1500);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      alert(err.message || 'Failed to place order. Please try again.');
+    }
   };
 
   return (

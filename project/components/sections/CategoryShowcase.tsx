@@ -2,9 +2,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/common/Container';
 import { SectionTitle } from '@/components/common/SectionTitle';
-import { categories } from '@/constants';
+import type { Category } from '@/constants';
 
-export function CategoryShowcase() {
+interface CategoryShowcaseProps {
+  categories: Category[];
+}
+
+export function CategoryShowcase({ categories }: CategoryShowcaseProps) {
   return (
     <section className="section-padding">
       <Container>
@@ -33,9 +37,11 @@ export function CategoryShowcase() {
                 <h3 className="font-serif text-base font-semibold md:text-lg">
                   {category.name}
                 </h3>
-                <p className="text-xs text-white/80">
-                  {category.productCount} items
-                </p>
+                {category.productCount > 0 && (
+                  <p className="text-xs text-white/80">
+                    {category.productCount} items
+                  </p>
+                )}
               </div>
             </Link>
           ))}

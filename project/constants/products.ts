@@ -5,7 +5,7 @@ export interface Product {
   name: string;
   slug: string;
   price: number;
-  currency: 'USD';
+  currency: 'INR';
   image: Image;
   category: string;
   rating: number;
@@ -27,8 +27,8 @@ export const products: Product[] = [
     id: 'prod-1',
     name: 'Cozy Teddy Bear',
     slug: 'cozy-teddy-bear',
-    price: 29,
-    currency: 'USD',
+    price: 799,
+    currency: 'INR',
     image: {
       url: '/images/crochet_teddy_bear.png',
       alt: 'Cozy brown crocheted teddy bear plush',
@@ -51,8 +51,8 @@ export const products: Product[] = [
     id: 'prod-2',
     name: 'Lavender & Lilies Bouquet',
     slug: 'lavender-lilies-bouquet',
-    price: 45,
-    currency: 'USD',
+    price: 1299,
+    currency: 'INR',
     image: {
       url: '/images/crochet_blooms_bouquet.png',
       alt: 'Everlasting crocheted lily and lavender flower bouquet',
@@ -75,8 +75,8 @@ export const products: Product[] = [
     id: 'prod-3',
     name: 'Fluffy Penguin',
     slug: 'fluffy-penguin',
-    price: 24,
-    currency: 'USD',
+    price: 599,
+    currency: 'INR',
     image: {
       url: '/images/crochet_penguin.png',
       alt: 'Cute amigurumi light-blue and white crocheted penguin',
@@ -99,8 +99,8 @@ export const products: Product[] = [
     id: 'prod-4',
     name: 'Spider-Man & Gwen Duo',
     slug: 'spiderman-gwen-duo',
-    price: 49,
-    currency: 'USD',
+    price: 1499,
+    currency: 'INR',
     image: {
       url: '/images/crochet_spiderman_gwen.png',
       alt: 'Handmade Spider-Man and Spider-Gwen amigurumi dolls',
@@ -123,8 +123,8 @@ export const products: Product[] = [
     id: 'prod-5',
     name: 'Wedding Couple Box Set',
     slug: 'wedding-couple-box-set',
-    price: 79,
-    currency: 'USD',
+    price: 2499,
+    currency: 'INR',
     image: {
       url: '/images/crochet_wedding_dolls.png',
       alt: 'Handmade crocheted wedding couple dolls in gift box',
@@ -147,8 +147,8 @@ export const products: Product[] = [
     id: 'prod-6',
     name: 'Daisy Chick',
     slug: 'daisy-chick',
-    price: 19,
-    currency: 'USD',
+    price: 399,
+    currency: 'INR',
     image: {
       url: '/images/crochet_chick.png',
       alt: 'Tiny yellow crocheted chick holding a daisy',
@@ -171,8 +171,8 @@ export const products: Product[] = [
     id: 'prod-7',
     name: 'Mini Frog Swing Ornament',
     slug: 'mini-frog-swing-ornament',
-    price: 15,
-    currency: 'USD',
+    price: 349,
+    currency: 'INR',
     image: {
       url: '/images/crochet_frog_swing.png',
       alt: 'Round green crocheted frog on wooden swing',
@@ -195,8 +195,8 @@ export const products: Product[] = [
     id: 'prod-8',
     name: 'Cherry Keychains',
     slug: 'cherry-keychains',
-    price: 12,
-    currency: 'USD',
+    price: 249,
+    currency: 'INR',
     image: {
       url: '/images/crochet_cherry_keychain.png',
       alt: 'Crocheted light-blue cherry keychain charms with green leaves',

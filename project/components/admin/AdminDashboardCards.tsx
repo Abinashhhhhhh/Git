@@ -1,13 +1,17 @@
 import { Boxes, ShoppingBag, Users, WalletCards } from 'lucide-react';
 
-const cards = [
-  { label: 'Orders', value: '0', icon: ShoppingBag },
-  { label: 'Products', value: '0', icon: Boxes },
-  { label: 'Customers', value: '0', icon: Users },
-  { label: 'Revenue', value: '$0', icon: WalletCards },
-];
+export function AdminDashboardCards({
+  stats,
+}: {
+  stats: { orders: number; products: number; customers: number; revenue: number };
+}) {
+  const cards = [
+    { label: 'Orders', value: String(stats.orders), icon: ShoppingBag },
+    { label: 'Products', value: String(stats.products), icon: Boxes },
+    { label: 'Customers', value: String(stats.customers), icon: Users },
+    { label: 'Revenue', value: `₹${stats.revenue.toLocaleString()}`, icon: WalletCards },
+  ];
 
-export function AdminDashboardCards() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map((card) => {
@@ -29,3 +33,4 @@ export function AdminDashboardCards() {
     </div>
   );
 }
+

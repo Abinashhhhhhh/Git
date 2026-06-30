@@ -10,8 +10,8 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     id: 'test-1',
-    name: 'Sarah M.',
-    location: 'Portland, OR',
+    name: 'Lokesh Ganapathy.',
+    location: 'Tambaram, Chennai',
     quote:
       'The Wedding Couple box set is absolutely stunning! I was able to customize the hair and dress details, and it made the most special gift. Handcrafted perfection.',
     rating: 5,
@@ -28,8 +28,8 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 'test-3',
-    name: 'Elena R.',
-    location: 'Brooklyn, NY',
+    name: 'Abinash.',
+    location: 'Velachey, Chennai',
     quote:
       'The Mini Frog Swing looks so adorable hanging from my car rearview mirror! It brings a smile to my face every single time I drive. So well-made!',
     rating: 5,
